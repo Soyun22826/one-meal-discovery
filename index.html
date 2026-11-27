@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="식습관 자가진단을 바탕으로 나에게 맞는 식단과 건강한 식습관을 알아보는 웹사이트">
+  <title>한 끼의 발견 | 나에게 맞는 건강한 한 끼</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" id="brandHome"><span class="brand-mark">🥑</span> 한 끼의 발견</a>
+    <span class="top-note">나를 위한 건강한 식습관 찾기</span>
+  </header>
+
+  <main>
+    <section class="screen active" id="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">MY HEALTHY TABLE</span>
+          <h1>오늘의 한 끼가<br><em>내일의 건강</em>이 되도록</h1>
+          <p>간단한 식습관 자가진단으로 나의 식사 습관을 살펴보고, 나에게 맞는 식단을 찾아보세요.</p>
+          <button class="primary-btn" id="startBtn">내 식습관 알아보기 <span>→</span></button>
+          <div class="hero-points"><span>✓ 간단한 자가진단</span><span>✓ 개인별 식단 추천</span><span>✓ 실천 가능한 영양 교육</span></div>
+        </div>
+        <div class="hero-art" aria-label="건강한 식사 일러스트"><div class="plate">🥗</div><span class="float f1">🍅</span><span class="float f2">🥕</span><span class="float f3">🥑</span><span class="art-caption">오늘도 건강하게, 한 끼!</span></div>
+      </div>
+      <div class="intro-grid">
+        <article><span>01</span><h3>나의 식습관 확인</h3><p>평소 식사 패턴을 질문으로 점검해요.</p></article>
+        <article><span>02</span><h3>나에게 맞는 식단</h3><p>진단 결과와 선호에 맞는 메뉴를 추천해요.</p></article>
+        <article><span>03</span><h3>작은 변화 시작</h3><p>일상에서 실천할 수 있는 방법을 알아봐요.</p></article>
+      </div>
+    </section>
+
+    <section class="screen" id="quiz">
+      <div class="section-head">
+        <span class="eyebrow">STEP 1 · CHECK</span>
+        <h2>나의 식습관을 확인해요</h2>
+        <p>평소 생활을 떠올리며 가장 가까운 답을 선택해 주세요.</p>
+      </div>
+      <div class="progress-wrap"><div class="progress-label"><span>식습관 자가진단</span><span id="progressText">0 / 8</span></div><div class="progress"><div id="progressBar"></div></div></div>
+      <form id="quizForm">
+        <div id="questionList" class="question-list"></div>
+        <div class="preference-box">
+          <div class="preference-heading"><span class="eyebrow">MY PREFERENCE</span><h3>식단 추천에 반영할 정보</h3><p>선택 사항이며, 답변하지 않아도 추천을 받을 수 있어요.</p></div>
+          <div class="field">
+            <label for="mealStyle">선호하는 식사 형태</label>
+            <select id="mealStyle"><option value="any">상관없음</option><option value="quick">간편식 위주</option><option value="meal">일반식 위주</option></select>
+          </div>
+          <div class="field">
+            <label for="avoidFood">알레르기 또는 피하고 싶은 식재료</label>
+            <input id="avoidFood" type="text" placeholder="예: 우유, 달걀, 땅콩 (없으면 비워두세요)">
+            <small>입력한 재료가 포함된 메뉴는 가능한 범위에서 대체 메뉴를 안내합니다.</small>
+          </div>
+        </div>
+        <div class="form-actions"><button type="button" class="text-btn" id="backHome">← 처음으로</button><button type="submit" class="primary-btn">결과 확인하기 →</button></div>
+        <p class="form-error" id="formError" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="screen" id="result">
+      <div class="section-head">
+        <span class="eyebrow">STEP 2 · MY RESULT</span>
+        <h2>나의 식습관 결과</h2>
+        <p>답변을 바탕으로 확인한 식습관 특징과 실천 방법입니다.</p>
+      </div>
+      <div id="resultSummary" class="result-summary"></div>
+      <div class="result-columns"><article class="result-panel"><h3>잘하고 있는 점</h3><ul id="strengthList"></ul></article><article class="result-panel warm"><h3>개선하면 좋은 점</h3><ul id="improveList"></ul></article></div>
+      <div class="tip-banner"><span>🌱</span><div><strong>작은 변화부터 시작해 보세요.</strong><p id="firstTip"></p></div></div>
+      <div class="center-actions"><button class="primary-btn" id="toMeals">나에게 맞는 식단 보기 →</button></div>
+      <p class="disclaimer">이 결과는 입력한 답변을 바탕으로 제공하는 일반적인 식습관 안내이며, 의학적 진단이나 개인별 치료 식단이 아닙니다.</p>
+    </section>
+
+    <section class="screen" id="meals">
+      <div class="section-head">
+        <span class="eyebrow">STEP 3 · MY MEAL</span>
+        <h2>나를 위한 오늘의 식단</h2>
+        <p id="mealIntro">식습관과 선호를 반영해 메뉴를 골랐어요.</p>
+      </div>
+      <div class="meal-tabs" role="tablist"><button class="meal-tab active" data-meal="breakfast">아침</button><button class="meal-tab" data-meal="lunch">점심</button><button class="meal-tab" data-meal="dinner">저녁</button></div>
+      <div id="mealCards" class="meal-cards"></div>
+      <div class="swap-note"><span>💡</span><p>추천 메뉴는 일반적인 예시입니다. 알레르기나 개인의 건강 상태에 따라 식재료를 확인하고 조절해 주세요.</p></div>
+      <div class="center-actions"><button class="primary-btn" id="toEducation">건강한 식습관 배우기 →</button></div>
+    </section>
+
+    <section class="screen" id="education">
+      <div class="section-head">
+        <span class="eyebrow">STEP 4 · LEARN</span>
+        <h2>건강한 식습관, 어렵지 않아요</h2>
+        <p>오늘부터 하나씩 실천할 수 있는 방법을 확인해 보세요.</p>
+      </div>
+      <div class="education-grid">
+        <article><span>🍽️</span><h3>규칙적으로 식사하기</h3><p>가능한 일정한 시간에 식사하고, 끼니를 거르지 않도록 합니다.</p></article>
+        <article><span>🥦</span><h3>다양한 식품 섭취하기</h3><p>곡류, 단백질 식품, 채소와 과일 등을 골고루 구성합니다.</p></article>
+        <article><span>💧</span><h3>수분 충분히 섭취하기</h3><p>목마름을 느끼기 전에 물을 나누어 마시는 습관을 들입니다.</p></article>
+        <article><span>🍱</span><h3>식사 균형 맞추기</h3><p>한 가지 음식에 치우치지 않고 여러 식품군을 함께 섭취합니다.</p></article>
+      </div>
+      <div class="source-box"><h3>참고자료 및 안내</h3><p>영양·건강 정보를 확인할 때 참고할 수 있는 공공기관 자료입니다.</p><ul><li><a href="https://various.foodsafetykorea.go.kr/nutrient/" target="_blank" rel="noopener">식품안전나라 식품영양성분 데이터베이스</a></li><li><a href="https://health.kdca.go.kr/" target="_blank" rel="noopener">질병관리청 국가건강정보포털</a></li></ul><small>※ 위 자료는 추가로 확인할 수 있는 참고 사이트이며, 본 웹사이트의 모든 문구가 해당 자료를 직접 인용한 것은 아닙니다.</small></div>
+      <div class="about-box"><h3>이 작품에 대하여</h3><p>「한 끼의 발견」은 대학생이 자신의 식습관을 돌아보고 건강한 식사를 실천하도록 돕기 위해 제작한 교육용 웹사이트입니다.</p><p><strong>AI 활용 범위</strong> · 웹사이트 코드 작성 및 수정, 문구 구성과 아이디어 정리에 AI를 활용했습니다. 제작자가 내용과 기능을 검토했습니다.</p><p><strong>이미지</strong> · 음식 일러스트는 웹사이트용 SVG 그래픽으로 구성했습니다.</p><p><strong>개인정보</strong> · 답변은 이 웹사이트 안에서만 추천에 활용되며 서버로 전송되거나 저장되지 않습니다.</p></div>
+      <div class="center-actions"><button class="primary-btn" id="restartBtn">처음부터 다시하기 ↻</button></div>
+    </section>
+  </main>
+
+  <footer><span>🥑 한 끼의 발견</span><span>나를 위한 건강한 한 끼, 오늘부터 시작해요.</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>

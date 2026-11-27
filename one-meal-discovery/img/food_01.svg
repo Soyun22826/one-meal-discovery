@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+        <rect width="600" height="420" rx="36" fill="#F8E7C8"/>
+        <circle cx="300" cy="210" r="132" fill="#fff" opacity=".8"/>
+        <text x="300" y="245" text-anchor="middle" font-size="150">🥪</text>
+        <text x="300" y="365" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#52604e">아침 간편식</text>
+        </svg>
